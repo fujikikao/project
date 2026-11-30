@@ -1,0 +1,39 @@
+<style>
+  .panel {
+    padding: 20px;
+    border-radius: 12px;
+    background: #f2f2f8;
+    margin-top: 12px;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1s;
+  }
+</style>
+
+<button id="toggle-btn">切換說明</button>
+<div class="panel" id="panel">
+  <img class="panel-image" src="image/Dinosaur.png" alt="恐龍圖片" />
+  <p id="panel-text">第一階段：以紙本草圖探索構圖比例。</p>
+</div>
+
+<script>
+  const btn = document.getElementById('toggle-btn');
+  const text = document.getElementById('panel-text');
+  let alt = false;
+
+  btn.addEventListener('click', () => {
+    const update = () => {
+      alt = !alt;
+      text.textContent = alt
+        ? '就下一階段：將視覺節奏轉化為動態互動原型。'
+        : '第一階段：以紙本草圖探索構圖比例。';
+    };
+
+    if (document.startViewTransition) {
+      document.startViewTransition(update);
+    } else {
+      update();
+    }
+  });
+</script>

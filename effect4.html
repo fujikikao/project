@@ -1,0 +1,26 @@
+<h1>HHHHHHHHHHHHH</h1>
+<style>
+  .kinetic-title {
+    font-family: "Recursive", "Noto Sans TC", sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-variation-settings: "wght" 400, "wdth" 100;
+    transition: font-variation-settings 0.15s ease-out, letter-spacing 0.2s ease;
+    user-select: none;
+  }
+</style>
+
+<h1 class="kinetic-title" id="title">中文的變化TYPOGRAPHY IN MOTION</h1>
+
+<script>
+  const title = document.getElementById('title');
+  title.addEventListener('mousemove', (e) => {
+    const rect = title.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const weight = Math.round(300 + ratio * 600); // 300 ~ 900
+    const width = Math.round(75 + ratio * 50);   // 75 ~ 125
+    title.style.fontVariationSettings = `"wght" ${weight}, "wdth" ${width}`;
+  });
+  title.addEventListener('mouseleave', () => {
+    title.style.fontVariationSettings = wght400,wdth100;
+  });
+</script>

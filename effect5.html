@@ -1,0 +1,27 @@
+<canvas id="ink-canvas" width="600" height="320" style="border:1px solid #5ac274; border-radius:12px;"></canvas>
+
+<script>
+  const canvas = document.getElementById('ink-canvas');
+  const ctx = canvas.getContext('2d');
+  let last = null;
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    if (last) {
+      const dist = Math.hypot(x - last.x, y - last.y);
+      const radius = Math.max(1.5, Math.min(10, 14 - dist * 0.25));
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(24, 24, 27, 0.16)';
+      ctx.fill();
+    }
+    last = { x, y };
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    last = null;
+  });
+</script>

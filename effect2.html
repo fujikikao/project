@@ -1,0 +1,36 @@
+<style>
+  .tilt-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    width: 280px;
+    padding: 24px;
+    border-radius: 16px;
+    background: #18181b;
+    color: #fafafa;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tilt-card:hover {
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+  }
+</style>
+
+<div class="tilt-card" id="card">
+  <h3>作品集卡片 #01</h3>
+  <p>移動游標觀察卡片角度微傾。</p>
+</div>
+
+<script>
+  const card = document.getElementById('card');
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.setProperty('--ry', `${px * 54}deg`);
+    card.style.setProperty('--rx', `${-py * 54}deg`);
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  });
+</script>
