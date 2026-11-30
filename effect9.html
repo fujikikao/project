@@ -1,0 +1,59 @@
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+    background: #f4f4f5;
+    border-radius: 20px;
+  }
+  .bento-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    min-height: 180px;
+    background: #18181b;
+  }
+  .bento-item.wide {
+    grid-column: span 2;
+  }
+  .bento-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .bento-item:hover img {
+    transform: scale(1.05);
+  }
+  .bento-label {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 14px;
+  }
+</style>
+
+<div class="bento">
+  <div class="bento-item wide">
+    <img src="intro.jpeg" alt="主視覺圖">
+    <span class="bento-label">主視覺策展區</span>
+  </div>
+  <div class="bento-item">
+    <img src="story.jpeg" alt="色彩與材質">
+    <span class="bento-label">視覺實驗</span>
+  </div>
+  <div class="bento-item">
+    <img src="tour.jpeg" alt="構圖練習">
+    <span class="bento-label">構圖練習</span>
+  </div>
+  <div class="bento-item wide">
+    <img src="bg.jpeg" alt="系列作品">
+    <span class="bento-label">系列作品集</span>
+  </div>
+</div>
