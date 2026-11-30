@@ -1,0 +1,33 @@
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 24px;
+    background: linear-gradient(135deg, #fde68a, #fbcfe8, #bae6fd);
+    border-radius: 20px;
+  }
+  .bento-item {
+    background: rgba(238, 225, 225, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(207, 13, 165, 0.7);
+    border-radius: 16px;
+    padding: 20px;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .bento-item.wide {
+    grid-column: span 2;
+  }
+  .bento-item:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.78);
+  }
+</style>
+
+<div class="bento">
+  <div class="bento-item wide"><strong>主視覺策展區</strong><p>跨兩欄呈現核心專案亮點。</p></div>
+  <div class="bento-item"><strong>色彩計畫</strong><p>記錄主色與輔助色。</p></div>
+  <div class="bento-item"><strong>字體規範</strong><p>標題與內文層級。</p></div>
+  <div class="bento-item wide"><strong>互動實驗紀錄</strong><p>放上原型測試與操作回饋。</p></div>
+</div>
